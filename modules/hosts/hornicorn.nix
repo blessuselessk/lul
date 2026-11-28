@@ -187,6 +187,12 @@
         nix.settings.trusted-public-keys = [
           "lul.cachix.org-1:du306UACvYmVfHgEtPd2XoPszPmgB9UyWk3iB+6ZYwE="
           "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
+          # Some flake-input sources reach lul.cachix.org still carrying
+          # nix-community's signature (Cachix keeps the original signature
+          # on paths it was pushed after they were downloaded from another
+          # cache). Without this key Nix ignores those copies and refetches
+          # the source from GitHub instead.
+          "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         ];
 
         environment.systemPackages = [ pkgs.cachix hornicorn-rebuild hornicorn-rebuild-vm ];
