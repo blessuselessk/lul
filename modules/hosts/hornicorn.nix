@@ -29,6 +29,7 @@
       den.aspects.bun
       den.aspects.claude-code
       den.aspects.codex
+      den.aspects.lul-run
       den.aspects.nix-ld
       den.aspects.kanata
       den.aspects.kiri
