@@ -7,11 +7,10 @@
   #
   # Group "costacombat" holds only costacombat and lessuseless (see
   # modules/users/lessuseless.nix). It owns the shared folder at
-  # /srv/costacombat. No sudo/wheel access is granted.
+  # /srv/costacombat. The group itself is declared on the host, in
+  # modules/hosts/hornicorn.nix. No sudo/wheel access is granted.
   den.aspects.costacombat = {
     includes = [ den.batteries.define-user den.aspects.grok-bot den.aspects.claude-desktop ];
-
-    nixos.users.groups.costacombat = { };
 
     user = {
       uid = 1001;
