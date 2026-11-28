@@ -1,0 +1,65 @@
+name: sensitive-guard
+
+# Fails a PR that touches high-sensitivity config (privileges, users, remote
+# access, Claude permissions, CI itself) until the repo owner looks at it and
+# adds the "sensitive-approved" label. Any new push removes the label again.
+#
+# pull_request_target runs this file as it is on main, so a PR can't edit the
+# guard to let itself through. It only reads the PR's diff through the API and
+# never checks out or runs PR code.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: read
+
+jobs:
+  sensitive-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for high-sensitivity changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          label=sensitive-approved
+
+          if [ "$ACTION" = synchronize ]; then
+            gh pr edit "$PR" -R "$REPO" --remove-label "$label" >/dev/null 2>&1 || true
+          fi
+
+          paths='^(\.github/|\.claude/|CODEOWNERS$|modules/users/|modules/lul-run\.nix$|modules/claude-settings|modules/claude-code\.nix$)'
+          words='security\.sudo|extraRules|NOPASSWD|wheelNeedsPassword|security\.polkit|security\.doas|security\.wrappers|setuid|extraGroups|"wheel"|trusted-users|trustedUsers|allowed-users|authorizedKeys|PermitRootLogin|openFirewall|firewall\.|allowedTools|disallowedTools|dangerously-skip-permissions|bypassPermissions|"permissions"'
+
+          # gh fails on oversized diffs; set -e then fails the check (fail closed).
+          hit_files=$(gh pr diff "$PR" -R "$REPO" --name-only | grep -E "$paths" || true)
+          hit_lines=$(gh pr diff "$PR" -R "$REPO" | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -E "$words" || true)
+
+          if [ -z "$hit_files$hit_lines" ]; then
+            echo "No high-sensitivity changes."
+            exit 0
+          fi
+
+          {
+            echo "## High-sensitivity changes"
+            [ -n "$hit_files" ] && { echo "### Files"; echo '```'; echo "$hit_files"; echo '```'; }
+            [ -n "$hit_lines" ] && { echo "### Lines"; echo '```diff'; echo "$hit_lines"; echo '```'; }
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          has_label=$(gh pr view "$PR" -R "$REPO" --json labels -q "[.labels[].name] | index(\"$label\") != null")
+          approver=$(gh api "repos/$REPO/issues/$PR/events" --paginate \
+            -q ".[] | select(.event == \"labeled\" and .label.name == \"$label\") | .actor.login" | tail -n 1)
+
+          if [ "$has_label" = true ] && [ "$approver" = "$OWNER" ]; then
+            echo "::notice::High-sensitivity changes approved by $OWNER."
+            exit 0
+          fi
+          echo "::error::This PR touches high-sensitivity config (see the job summary). $OWNER must review it and add the '$label' label."
+          exit 1
