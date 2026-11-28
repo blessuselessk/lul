@@ -12,7 +12,7 @@ in
       home.packages = [ pkgs.gh ];
 
       # One SSH host alias per account, each presenting only that account's
-      # key. `gh auth` can't switch accounts by folder (see cli/cli
+      # key. Needs den.aspects.ssh (which turns programs.ssh on). `gh auth` can't switch accounts by folder (see cli/cli
       # docs/multiple-accounts.md), so per-repo push/pull auth goes over
       # SSH instead.
       programs.ssh.settings = lib.genAttrs (map (a: "github.com-${a}") accounts) (host: {

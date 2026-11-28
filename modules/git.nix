@@ -13,27 +13,6 @@
       # ~/Projects/<username>/ and that folder name picks the commit
       # identity via includeIf below. The GitHub side of each account (SSH
       # key, URL rewrite, gh credentials) lives in modules/github.nix.
-      programs.ssh = {
-        enable = true;
-        # Home-manager's built-in `programs.ssh` defaults are on their way
-        # out (see the eval warning). Pin the same values explicitly under
-        # settings."*" instead of relying on enableDefaultConfig.
-        enableDefaultConfig = false;
-        settings = {
-          "*" = {
-            ForwardAgent = false;
-            AddKeysToAgent = "no";
-            Compression = false;
-            ServerAliveInterval = 0;
-            ServerAliveCountMax = 3;
-            HashKnownHosts = false;
-            UserKnownHostsFile = "~/.ssh/known_hosts";
-            ControlMaster = "no";
-            ControlPath = "~/.ssh/master-%r@%n:%p";
-            ControlPersist = "no";
-          };
-        };
-      };
 
       programs.git = {
         enable = true;
