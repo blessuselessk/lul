@@ -13,7 +13,9 @@
   den.aspects.lul-run.nixos =
     { pkgs, ... }:
     let
-      switchCmd = "/run/current-system/sw/bin/nixos-rebuild switch --refresh --flake github:blessuselessk/lul#hornicorn";
+      # No "#hornicorn" (kept out of sudoers): nixos-rebuild picks the config
+      # matching the hostname, which is hornicorn.
+      switchCmd = "/run/current-system/sw/bin/nixos-rebuild switch --refresh --flake github:blessuselessk/lul";
     in
     {
       security.sudo.extraRules = [
@@ -21,7 +23,8 @@
           users = [ "costacombat" ];
           commands = [
             {
-              command = switchCmd;
+              # sudoers needs ":" escaped inside command arguments.
+              command = builtins.replaceStrings [ ":" ] [ "\\:" ] switchCmd;
               options = [ "NOPASSWD" ];
             }
           ];
