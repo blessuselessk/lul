@@ -52,7 +52,7 @@
             fi
 
             say() { echo "[$(date '+%F %T')] $*"; }
-            repo="''${LUL_DIR:-$HOME/Projects/blessuselessk/lul}"
+            repo="''${LUL_DIR:-$HOME/Projects/github/blessuselessk/lul}"
             cd "$repo"
             git fetch -q origin main
             branch="lul-run/$(date +%Y%m%d-%H%M%S)"
