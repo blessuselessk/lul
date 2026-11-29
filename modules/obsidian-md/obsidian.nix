@@ -39,7 +39,7 @@
       # ~/vault/.obsidian/plugins/powerdesk/data.json in plain text, and
       # this repo gets pushed to GitHub on every commit (root CLAUDE.md's
       # apply workflow) - a vault path under
-      # ~/Projects/blessuselessk/lul would leak those credentials the
+      # ~/Projects/github/blessuselessk/lul would leak those credentials the
       # moment anything under it got committed. Don't move the vault
       # in-repo without changing how PowerDesk's credential storage works.
       home.activation.obsidianVault = lib.hm.dag.entryBefore [ "writeBoundary" ] ''

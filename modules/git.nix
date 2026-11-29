@@ -9,10 +9,9 @@
     {
       home.packages = [ pkgs.difftastic ];
 
-      # Two accounts, one machine. Convention: repos live under
-      # ~/Projects/<username>/ and that folder name picks the commit
-      # identity via includeIf below. The GitHub side of each account (SSH
-      # key, URL rewrite, gh credentials) lives in modules/github.nix.
+      # The identity below is only the default. Each GitHub account's
+      # folder sets its own (along with its SSH key and gh login) in
+      # modules/github.nix.
 
       programs.git = {
         enable = true;
@@ -36,24 +35,6 @@
               "for-each-ref --sort=committerdate refs/heads/ --format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - %(color:red)%(objectname:short)%(color:reset) - %(contents:subject) - %(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'";
           };
         };
-        includes = [
-          {
-            # ~/Projects/lessuselesss/** -> lessuselesss identity
-            condition = "gitdir:~/Projects/lessuselesss/";
-            contents.user = {
-              name = "lessuseless";
-              email = "179788364+lessuselesss@users.noreply.github.com";
-            };
-          }
-          {
-            # ~/Projects/blessuselessk/** -> blessuselessk identity
-            condition = "gitdir:~/Projects/blessuselessk/";
-            contents.user = {
-              name = "Ashley Barr";
-              email = "261668912+blessuselessk@users.noreply.github.com";
-            };
-          }
-        ];
         ignores = [
           ".DS_Store"
           "*.swp"
