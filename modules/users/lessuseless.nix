@@ -10,7 +10,9 @@
       den.aspects.grok-bot
       den.aspects.claude-desktop
       den.aspects.claude-settings
+      den.aspects.ssh
       den.aspects.git
+      den.aspects.github
     ];
 
     # os-user battery (auto-activated) forwards this into
