@@ -276,6 +276,26 @@
         "type": "github"
       }
     },
+    "gopass-spectre": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796299284,
+        "narHash": "sha256-7RAkgk1DSsL1uv5gkpAecopu9CfCicrlgZpsKn0BZDk=",
+        "owner": "indeterminate-systems",
+        "repo": "gopass-spectre",
+        "rev": "c018730c4fa219e97c59face84eafd374130f944",
+        "type": "github"
+      },
+      "original": {
+        "owner": "indeterminate-systems",
+        "repo": "gopass-spectre",
+        "type": "github"
+      }
+    },
     "grok-bot": {
       "inputs": {
         "nixpkgs": [
@@ -576,6 +596,7 @@
         "dms": "dms",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts_2",
+        "gopass-spectre": "gopass-spectre",
         "grok-bot": "grok-bot",
         "home-manager": "home-manager",
         "idevicerestore": "idevicerestore",
