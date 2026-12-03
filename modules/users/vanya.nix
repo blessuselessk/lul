@@ -12,7 +12,7 @@
   # desktop as lessuseless (forwarded automatically via the host aspect's
   # `provides.to-users.homeManager`, which reaches every user on the host).
   den.aspects.vanya = {
-    includes = [ den.batteries.define-user ];
+    includes = [ den.batteries.define-user den.aspects.gopass ];
 
     user = { ... }: { description = "Hamster"; };
   };
