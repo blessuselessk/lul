@@ -1,7 +1,7 @@
 { den, ... }:
 {
   den.aspects.aldair = {
-    includes = [ den.batteries.define-user ];
+    includes = [ den.batteries.define-user den.aspects.gopass ];
 
     user = { ... }: {
       description = "Aldair";

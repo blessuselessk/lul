@@ -10,7 +10,7 @@
   # /srv/costacombat. The group itself is declared on the host, in
   # modules/hosts/hornicorn.nix. No sudo/wheel access is granted.
   den.aspects.costacombat = {
-    includes = [ den.batteries.define-user den.aspects.grok-bot den.aspects.claude-desktop ];
+    includes = [ den.batteries.define-user den.aspects.grok-bot den.aspects.claude-desktop den.aspects.gopass ];
 
     user = {
       uid = 1001;
