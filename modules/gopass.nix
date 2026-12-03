@@ -2,9 +2,16 @@
 {
   # age provides the `age` and `age-keygen` binaries gopass needs for its age
   # crypto backend. Initialise a new store with: gopass setup --crypto age
-  den.aspects.gopass.homeManager = { pkgs, ... }: {
-    home.packages = [ pkgs.age ];
+  #
+  # gopass itself comes from gopass-spectre (built from gopass master, which
+  # passkeys need), so this aspect includes it instead of installing
+  # pkgs.gopass. Home Manager has no programs.gopass module, which is what
+  # this file used to set.
+  den.aspects.gopass = {
+    includes = [ den.aspects.gopass-spectre ];
 
-    programs.gopass.enable = true;
+    homeManager = { pkgs, ... }: {
+      home.packages = [ pkgs.age ];
+    };
   };
 }

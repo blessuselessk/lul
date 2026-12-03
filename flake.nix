@@ -31,6 +31,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    gopass-spectre = {
+      url = "github:indeterminate-systems/gopass-spectre";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     grok-bot = {
       url = "github:jordangarrison/grok-bot-flake";
       inputs.nixpkgs.follows = "nixpkgs";

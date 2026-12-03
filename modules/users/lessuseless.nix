@@ -13,6 +13,7 @@
       den.aspects.ssh
       den.aspects.git
       den.aspects.github
+      den.aspects.gopass
     ];
 
     # os-user battery (auto-activated) forwards this into
